@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block style %}
+  .hero { text-align: center; max-width: 760px; margin: 18px auto 26px; }
+  .hero h1 { font-size: 34px; letter-spacing: -.02em; }
+  .hero p { color: var(--ink-2); font-size: 16.5px; margin-top: 10px; }
+
+  .drop { position: relative; display: block; max-width: 860px; margin: 0 auto; border: 2px dashed #c3c8e6; border-radius: 20px; background: var(--surface); padding: 52px 24px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; box-shadow: var(--shadow); }
+  .drop:hover, .drop.over { border-color: var(--acc); background: #fafaff; box-shadow: var(--shadow-lg); }
+  .drop .ic { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 18px; background: var(--acc-soft); display: grid; place-items: center; transition: transform .2s; }
+  .drop.over .ic { transform: scale(1.08); }
+  .drop .big { font-size: 19px; font-weight: 650; }
+  .drop .hint { color: var(--mute); font-size: 14px; margin-top: 6px; }
+  .drop input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .drop.busy { cursor: default; border-style: solid; border-color: var(--line-2); }
+  .drop.busy input { pointer-events: none; }
+
+  .up { display: none; max-width: 420px; margin: 0 auto; text-align: left; }
+  .drop.busy .idle { display: none; } .drop.busy .up { display: block; }
+  .up .name { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { height: 8px; background: #eceef6; border-radius: 99px; overflow: hidden; margin: 12px 0 8px; }
+  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--acc), #7c6cf2); border-radius: 99px; transition: width .2s; }
+
+  .opts { max-width: 860px; margin: 14px auto 0; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; font-size: 14px; color: var(--ink-2); }
+  .opts label { display: inline-flex; align-items: center; gap: 8px; }
+  .opts .srt { position: relative; overflow: hidden; }
+  .opts .srt input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .opts .quick { color: var(--mute); }
+  .opts .quick input { accent-color: var(--acc); }
+
+  .steps { max-width: 860px; margin: 34px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
+  .step .n { width: 26px; height: 26px; border-radius: 8px; background: var(--acc-soft); color: var(--acc-ink); display: grid; place-items: center; font-weight: 700; font-size: 13px; margin-bottom: 10px; }
+  .step b { display: block; margin-bottom: 2px; }
+  .step span { color: var(--mute); font-size: 13.5px; }
+
+  .hist { margin-top: 48px; }
+  .hist .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; color: var(--ink); transition: box-shadow .15s, transform .15s; }
+  .item:hover { text-decoration: none; box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .item .th { aspect-ratio: 16/9; background: #10142a center/cover no-repeat; position: relative; }
+  .item .th .dur { position: absolute; right: 8px; bottom: 8px; background: rgba(10,12,25,.75); color: #fff; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
+  .item .bd { padding: 12px 14px 14px; }
+  .item .t { font-weight: 650; font-size: 14.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 39px; word-break: break-word; }
+  .item .m { color: var(--mute); font-size: 12.5px; margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  @media (max-width: 720px) { .steps { grid-template-columns: 1fr; } .hero h1 { font-size: 27px; } .drop { padding: 40px 18px; } }
+{% endblock %}
+{% block body %}
+<div class="hero">
+  <h1>Videoni tashlang, qolganini AI o'zi qiladi</h1>
+  <p>Video tushishi bilan tahlil boshlanadi: sahnalarga ajratiladi, kadrlar ko'riladi, nutq matnga aylantiriladi
+    va oxirida video nima haqidaligi yozma konspekt qilib beriladi.</p>
+</div>
+
+{% if error %}
+<div class="alert err" style="max-width:860px;margin:0 auto 16px">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+  <div><b>Xatolik.</b> {{ error }}</div>
+</div>
+{% endif %}
+<div id="jsErr" class="alert err" style="max-width:860px;margin:0 auto 16px;display:none">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+  <div id="jsErrText"></div>
+</div>
+
+<form id="f" method="post" action="/analyze" enctype="multipart/form-data">
+  <label class="drop" id="drop" tabindex="0">
+    <input type="file" name="video" id="video" accept="{{ exts|join(',') }},video/*" required aria-label="Video fayl">
+    <div class="idle">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+      <div class="big">Videoni shu yerga tashlang</div>
+      <div class="hint">yoki bosib kompyuterdan tanlang · {{ exts|join(', ')|replace('.', '') }} · {{ max_mb }} MB gacha · 15 daqiqagacha</div>
+      <noscript><div style="margin-top:14px"><button class="btn btn-primary" type="submit">Tahlil qilish</button></div></noscript>
+    </div>
+    <div class="up" aria-live="polite">
+      <div class="name" id="upName"></div>
+      <div class="bar"><i id="upBar"></i></div>
+      <div class="small mute" id="upText">Yuklanmoqda…</div>
+    </div>
+  </label>
+
+  <div class="opts">
+    <label>Nutq tili
+      <select name="speech_lang" title="Videoda gapirilgan til — nutq shu tilda matnga aylantiriladi">
+        <option value="uz">o'zbek</option><option value="ru">русский</option><option value="en">English</option><option value="auto">avtomatik</option>
+      </select></label>
+    <label>Konspekt tili
+      <select name="lang">{% for k, v in langs.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+    <span class="btn btn-ghost btn-sm srt" title="Ixtiyoriy. Berilmasa nutq avtomatik aniqlanadi.">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+      <span id="srtName">Subtitr qo'shish (ixtiyoriy)</span>
+      <input type="file" name="srt" id="srt" accept=".srt,.vtt" aria-label="Subtitr fayli">
+    </span>
+    <label class="quick" title="AI ishlatilmaydi: tavsif va konspekt bo'lmaydi"><input type="checkbox" name="offline"> tezkor rejim (faqat sahnalar, AI'siz)</label>
+  </div>
+</form>
+
+<div class="steps">
+  <div class="step"><div class="n">1</div><b>Sahnalarga ajratadi</b><span>Kadr o'zgarishlari bo'yicha videoni bo'laklarga bo'ladi va har biridan kalit kadr oladi.</span></div>
+  <div class="step"><div class="n">2</div><b>Ko'radi va eshitadi</b><span>AI har sahnani ko'rib tasvirlaydi, nutqni esa matnga aylantiradi.</span></div>
+  <div class="step"><div class="n">3</div><b>Konspekt yozadi</b><span>Xulosa, asosiy voqealar va konspekt yoziladi, keyin dalillar bilan tekshiriladi.</span></div>
+</div>
+
+{% if history %}
+<section class="hist">
+  <div class="head"><h2>Oxirgi tahlillar</h2><span class="small mute">{{ history|length }} ta</span></div>
+  <div class="grid">
+    {% for h in history %}
+    <a class="item" href="/result/{{ h.job_id }}">
+      <div class="th" {% if h.thumb %}style="background-image:url('/runs/{{ h.job_id }}/keyframes/{{ h.thumb }}')"{% endif %}><span class="dur">{{ h.duration|ts }}</span></div>
+      <div class="bd">
+        <div class="t">{{ h.title }}</div>
+        <div class="m">
+          {% if h.has_notes %}<span class="chip ok">Konspekt bor</span>{% else %}<span class="chip">Faqat sahnalar</span>{% endif %}
+          <span>{{ h.scenes }} sahna</span><span>·</span><span>{{ h.created }}</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<script>
+(() => {
+  const form = document.getElementById("f"), drop = document.getElementById("drop"), input = document.getElementById("video");
+  const exts = {{ exts|tojson }}, maxMb = {{ max_mb }};
+  const errBox = document.getElementById("jsErr"), errText = document.getElementById("jsErrText");
+  const showErr = (msg) => {
+    errText.innerHTML = "<b>Xatolik.</b> "; errText.appendChild(document.createTextNode(msg));
+    errBox.style.display = "flex"; drop.classList.remove("busy"); input.value = ""; window.scrollTo({top: 0, behavior: "smooth"});
+  };
+  const fmtMb = (b) => (b / 1048576).toFixed(1) + " MB";
+
+  function start(file) {
+    if (drop.classList.contains("busy")) return;
+    errBox.style.display = "none";
+    const ext = "." + file.name.split(".").pop().toLowerCase();
+    if (!exts.includes(ext)) return showErr("«" + file.name + "» — bu video formati emas. Qo'llab-quvvatlanadi: " + exts.join(", ") + ".");
+    if (file.size > maxMb * 1048576) return showErr("Fayl hajmi " + fmtMb(file.size) + " — ruxsat etilgani " + maxMb + " MB.");
+    if (file.size === 0) return showErr("Fayl bo'sh.");
+
+    const data = new FormData(form);
+    data.set("video", file, file.name);
+    drop.classList.add("busy");
+    document.getElementById("upName").textContent = file.name;
+    const bar = document.getElementById("upBar"), txt = document.getElementById("upText");
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/analyze");
+    xhr.setRequestHeader("X-Requested-With", "fetch");
+    xhr.upload.onprogress = (e) => {
+      if (!e.lengthComputable) return;
+      const p = Math.round(e.loaded / e.total * 100);
+      bar.style.width = p + "%";
+      txt.textContent = p < 100 ? "Yuklanmoqda… " + p + "% (" + fmtMb(e.loaded) + " / " + fmtMb(e.total) + ")" : "Yuklandi, tahlil boshlanmoqda…";
+    };
+    xhr.onload = () => {
+      let j = null; try { j = JSON.parse(xhr.responseText); } catch (_) {}
+      if (xhr.status === 200 && j && j.url) { location.href = j.url; return; }
+      showErr(j && j.error ? j.error.message : "Server javob bermadi (HTTP " + xhr.status + ").");
+    };
+    xhr.onerror = () => showErr("Server bilan aloqa uzildi. Server ishlab turganini tekshiring.");
+    xhr.send(data);
+  }
+
+  input.addEventListener("change", () => input.files[0] && start(input.files[0]));
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); if (!drop.classList.contains("busy")) drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("over")));
+  // Video sahifaning istalgan joyiga tashlansa ham qabul qilinadi
+  window.addEventListener("dragover", e => e.preventDefault());
+  window.addEventListener("drop", e => { e.preventDefault(); if (e.dataTransfer.files[0]) start(e.dataTransfer.files[0]); });
+  drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+
+  const srt = document.getElementById("srt");
+  srt.addEventListener("change", () => { document.getElementById("srtName").textContent = srt.files[0] ? "Subtitr: " + srt.files[0].name : "Subtitr qo'shish (ixtiyoriy)"; });
+})();
+</script>
+{% endblock %}

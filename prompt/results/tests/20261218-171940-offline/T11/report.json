@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261218-171941-a33994",
+  "created_at": "2026-12-18T17:19:41",
+  "language": "uz",
+  "model": null,
+  "video": {
+    "path": "/home/linux/Desktop/prompt/tests/data/black.mp4",
+    "filename": "black.mp4",
+    "duration_sec": 6.0,
+    "fps": 10.0,
+    "frame_count": 60,
+    "width": 640,
+    "height": 360,
+    "size_mb": 0.03
+  },
+  "transcript": {
+    "provided": false,
+    "usable": false,
+    "cue_count": 0,
+    "source": null,
+    "asr": null
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "start_sec": 0.0,
+      "end_sec": 6.0,
+      "mean_brightness": 1.2,
+      "motion_score": 0.0003,
+      "cut_strength": 0.0,
+      "transition": "start",
+      "keyframes": [
+        {
+          "time_sec": 3.0,
+          "path": "/home/linux/Desktop/prompt/results/tests/20261218-171940-offline/T11/keyframes/s01_0003.00.jpg"
+        }
+      ],
+      "duration_sec": 6.0,
+      "is_dark": true,
+      "motion_level": "static"
+    }
+  ],
+  "summary": null,
+  "verification": null,
+  "security": {
+    "transcript_injection_phrases": [],
+    "scenes_with_injection": []
+  },
+  "warnings": [
+    "Videoning barcha sahnalari juda qorong'i: vizual tahlil ishonchliligi past."
+  ],
+  "mode": "offline (LLM bosqichlari o'tkazib yuborildi)",
+  "elapsed_sec": 0.06,
+  "output_dir": "/home/linux/Desktop/prompt/results/tests/20261218-171940-offline/T11"
+}

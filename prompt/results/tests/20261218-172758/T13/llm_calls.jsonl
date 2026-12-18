@@ -1,0 +1,2 @@
+{"ts": "2026-12-18T17:30:25", "event": "otpm_reduce_max_tokens", "model": "qwen/qwen3.8-27b", "from": 8000, "to": 1814}
+{"ts": "2026-12-18T17:30:25", "event": "daily_limit", "model": "qwen/qwen3.8-27b", "retry_after": "3090", "detail": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m5z5f28eeefv5w7m2chcp6cn` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199983, Requested 7168. Please try again in 51m29.232s. Need more tokens? Upgrade to Dev Tier"}

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+results/runs/
+results/web/
+
+# Shaxsiy video natijalari (ovoz, kadrlar, nutq matni) — ochiq repoga chiqmaydi
+results/demo/user_video*

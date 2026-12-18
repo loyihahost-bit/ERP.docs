@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block title %}{{ (r.summary.title if r.summary else r.video.filename) }} — VCA{% endblock %}
+{% block topright %}<a class="btn btn-primary btn-sm" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Yangi video</a>{% endblock %}
+{% block style %}
+  .layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 26px; align-items: start; }
+  .side { position: sticky; top: 78px; }
+  .player { background: #0b0e1c; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+  .player video { display: block; width: 100%; max-height: 58vh; background: #0b0e1c; }
+  .player .noimg { aspect-ratio: 16/9; display: grid; place-items: center; color: #8d93ad; font-size: 14px; background: #0b0e1c center/contain no-repeat; }
+
+  .tl { margin-top: 14px; }
+  .tl .bars { position: relative; display: flex; height: 34px; border-radius: 9px; overflow: hidden; background: #e9ebf3; }
+  .tl .bars button { border: 0; padding: 0; border-right: 2px solid #fff; color: #fff; font: 600 11px/1 system-ui, sans-serif; cursor: pointer; overflow: hidden; white-space: nowrap; opacity: .88; transition: opacity .15s, filter .15s; }
+  .tl .bars button:hover, .tl .bars button.cur { opacity: 1; filter: brightness(1.1); }
+  .tl .bars button:last-child { border-right: 0; }
+  .tl .mk { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--key); box-shadow: 0 0 0 1px #fff; pointer-events: none; }
+  .tl .ph { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #10142a; left: 0; pointer-events: none; display: none; }
+  .tl .lg { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); margin-top: 6px; }
+  .tl .lg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--key); vertical-align: -1px; margin-right: 4px; }
+
+  .facts { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; }
+  .fact b { display: block; font-size: 16px; } .fact span { font-size: 12px; color: var(--mute); }
+
+  .title h1 { font-size: 27px; word-break: break-word; }
+  .title .lead { font-size: 17px; color: var(--ink-2); margin: 10px 0 0; }
+  .title .row { margin-top: 12px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 24px 0 18px; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; font: inherit; font-weight: 600; font-size: 14.5px; color: var(--mute); cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected=true] { color: var(--acc); border-bottom-color: var(--acc); }
+  .tabs .n { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 99px; background: #eef0f5; color: var(--ink-2); font-size: 12px; }
+  .pane { display: none; } .pane.on { display: block; }
+
+  .notes .overview { font-size: 17px; line-height: 1.7; color: var(--ink); padding: 18px 20px; background: linear-gradient(180deg, #f7f7ff, #fff); border: 1px solid #e3e5fb; border-radius: var(--r); }
+  .notes h2 { margin: 26px 0 12px; }
+  .sec { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .sec:first-of-type { border-top: 0; }
+  .sec h3 { margin-bottom: 6px; }
+  .sec ul { margin: 0; padding-left: 18px; color: var(--ink-2); } .sec li { margin: 3px 0; }
+  .take { counter-reset: t; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .take li { counter-increment: t; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; }
+  .take li::before { content: counter(t); width: 26px; height: 26px; border-radius: 8px; background: var(--acc); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .terms div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; font-size: 14px; color: var(--ink-2); }
+  .terms b { display: block; color: var(--ink); margin-bottom: 2px; }
+  .speech { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+  .speech div { display: grid; grid-template-columns: 78px 1fr; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+  .speech div:last-child { border-bottom: 0; }
+
+  .ev { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .ev:first-child { border-top: 0; }
+  .ev .ttl { font-weight: 650; } .ev p { margin: 4px 0 6px; color: var(--ink-2); }
+  .ev .evd { font-size: 13px; color: var(--mute); }
+  .chap { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
+
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .scene { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+  .scene.key { border-color: #f6c864; box-shadow: 0 0 0 1px #f6c864 inset; }
+  .scene .img { position: relative; aspect-ratio: 16/9; background: #0b0e1c center/cover no-repeat; border: 0; padding: 0; cursor: pointer; display: block; width: 100%; }
+  .scene .img .tm { position: absolute; left: 8px; bottom: 8px; background: rgba(10,12,25,.78); color: #fff; font: 600 12px/1 ui-monospace, monospace; padding: 4px 7px; border-radius: 6px; }
+  .scene .img .id { position: absolute; left: 8px; top: 8px; background: rgba(255,255,255,.92); color: var(--ink); font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+  .scene .bd { padding: 12px 14px 14px; font-size: 14px; }
+  .scene .bd p { margin: 6px 0; color: var(--ink-2); }
+  .scene .kv { font-size: 12.5px; color: var(--mute); margin-top: 4px; }
+
+  .claims td:first-child { width: 62%; }
+  .score { display: flex; align-items: center; gap: 18px; padding: 16px 18px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); margin-bottom: 16px; }
+  .ring { --p: 0; width: 64px; height: 64px; border-radius: 50%; background: conic-gradient(var(--c, var(--ok)) calc(var(--p) * 1%), #eceef6 0); display: grid; place-items: center; flex: none; }
+  .ring span { width: 50px; height: 50px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: #151a2d; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 14px; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; }
+  .toast.on { opacity: 1; transform: translateX(-50%); }
+  @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
+  @media (max-width: 560px) { .facts { grid-template-columns: repeat(2, 1fr); } .sec, .ev { grid-template-columns: 1fr; gap: 6px; } }
+{% endblock %}
+
+{% block body %}
+{% set sm = r.summary %}{% set ver = r.verification %}{% set n = sm.notes if sm else none %}
+{% set palette = ['#4f46e5','#0e9f6e','#d97706','#7c3aed','#db2777','#0891b2','#65a30d','#e11d48'] %}
+{% set dur = r.video.duration_sec or 1 %}
+
+<div class="layout">
+  <aside class="side">
+    <div class="player">
+      {% if video_url %}<video id="v" src="{{ video_url }}" controls playsinline preload="metadata"></video>
+      {% else %}{% set kf = r.scenes[0].keyframes[0].path.split('/')[-1] if r.scenes and r.scenes[0].keyframes else none %}
+        <div class="noimg" {% if kf %}style="background-image:url('/runs/{{ job_id }}/keyframes/{{ kf }}')"{% endif %}>{% if not kf %}Video fayli mavjud emas{% endif %}</div>{% endif %}
+    </div>
+
+    <div class="tl">
+      <div class="bars" id="bars">
+        {% for s in r.scenes %}
+          <button style="flex: {{ s.duration_sec }}; background: {{ '#2a2f45' if s.is_dark else palette[loop.index0 % 8] }}" data-t="{{ s.start_sec }}" data-e="{{ s.end_sec }}"
+                  title="{{ s.scene_id }} · {{ s.start_sec|ts }}–{{ s.end_sec|ts }}{% if s.analysis %} · {{ s.analysis.visual_description[:90] }}{% endif %}">{{ loop.index if s.duration_sec / dur > 0.04 else '' }}</button>
+        {% endfor %}
+        {% if sm %}{% for e in sm.key_events %}<span class="mk" style="left: {{ (e.start_sec / dur * 100)|round(2) }}%"></span>{% endfor %}{% endif %}
+        <span class="ph" id="ph"></span>
+      </div>
+      <div class="lg"><span>Sahnalar — bosing, video o'sha joydan qo'yiladi</span>{% if sm and sm.key_events %}<span><i></i>asosiy voqea</span>{% endif %}</div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>{{ r.video.duration_sec|ts }}</b><span>davomiylik</span></div>
+      <div class="fact"><b>{{ r.scenes|length }}</b><span>sahna</span></div>
+      <div class="fact"><b>{{ sm.key_events|length if sm else '—' }}</b><span>asosiy voqea</span></div>
+      <div class="fact"><b>{{ (r.elapsed_sec or 0)|round|int }} s</b><span>tahlil vaqti</span></div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="title">
+      <h1>{{ sm.title if sm else r.video.filename }}</h1>
+      {% if sm %}<p class="lead">{{ sm.short_summary }}</p>{% endif %}
+      <div class="row">
+        {% if ver %}<span class="chip {{ 'ok' if ver.passed else 'bad' }}" title="Xulosadagi da'volar video dalillari bilan solishtirilgan">
+          {{ '✓ Dalillar bilan tasdiqlangan' if ver.passed else '! Tekshiruvdan to\'liq o\'tmadi' }}</span>{% endif %}
+        {% if r.transcript and r.transcript.source %}<span class="chip acc">{{ 'nutq: avtomatik matn (Whisper)' if r.transcript.source.startswith('asr') else 'nutq: subtitr fayli' }}</span>
+        {% elif r.transcript and r.transcript.provided %}<span class="chip acc">nutq: subtitr fayli</span>{% endif %}
+        {% if sm %}{% for t in sm.main_topics[:4] %}<span class="chip">{{ t }}</span>{% endfor %}{% endif %}
+      </div>
+      <div class="actions">
+        {% if r.konspekt_md %}
+          <button class="btn btn-primary btn-sm" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Konspektni nusxalash</button>
+          <a class="btn btn-ghost btn-sm" href="/runs/{{ job_id }}/konspekt.md" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>konspekt.md</a>
+        {% endif %}
+        <a class="btn btn-ghost btn-sm" href="/runs/{{ job_id }}/report.json" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>report.json</a>
+      </div>
+    </div>
+
+    {% if not sm %}
+    <div class="alert warn" style="margin-top:20px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <div><b>Bu tezkor rejim natijasi: AI ishlatilmagan.</b> Video faqat sahnalarga ajratildi; tavsif, asosiy voqealar va konspekt yo'q.
+        {% if video_url %}<form method="post" action="/retry/{{ job_id }}" style="margin-top:12px">
+          <button class="btn btn-primary btn-sm" type="submit">To'liq AI tahlili va konspektni boshlash</button>
+          <span class="small" style="margin-left:6px">video qayta yuklanmaydi</span></form>{% endif %}</div>
+    </div>
+    {% endif %}
+    {% for w in r.warnings %}<div class="alert warn" style="margin-top:10px;padding:10px 14px;font-size:13.5px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div>{{ w }}</div></div>{% endfor %}
+
+    <div class="tabs" role="tablist">
+      {% if n %}<button role="tab" data-p="notes">Konspekt</button>{% endif %}
+      {% if sm %}<button role="tab" data-p="events">Voqealar<span class="n">{{ sm.key_events|length }}</span></button>{% endif %}
+      <button role="tab" data-p="scenes">Sahnalar<span class="n">{{ r.scenes|length }}</span></button>
+      {% if cues %}<button role="tab" data-p="speech">Nutq matni</button>{% endif %}
+      {% if ver %}<button role="tab" data-p="check">Tekshiruv</button>{% endif %}
+      <button role="tab" data-p="tech">Texnik</button>
+    </div>
+
+    {% if n %}
+    <div class="pane notes" id="notes">
+      <div class="overview">{{ n.overview }}</div>
+      {% if sm.detailed_summary %}<p style="margin-top:14px;color:var(--ink-2)">{{ sm.detailed_summary }}</p>{% endif %}
+
+      {% if n.sections %}<h2>Bo'limlar bo'yicha</h2>
+      {% for s in n.sections %}
+        <div class="sec">
+          <div><button class="ts" data-t="{{ s.start_sec }}">{{ s.start_sec|ts }}–{{ s.end_sec|ts }}</button></div>
+          <div><h3>{{ s.heading }}</h3><ul>{% for p in s.points %}<li>{{ p }}</li>{% endfor %}</ul></div>
+        </div>
+      {% endfor %}{% endif %}
+
+      {% if n.key_takeaways %}<h2>Asosiy xulosalar</h2>
+        <ol class="take">{% for t in n.key_takeaways %}<li><span>{{ t }}</span></li>{% endfor %}</ol>{% endif %}
+
+      {% if n.terms %}<h2>Atamalar</h2>
+        <div class="terms">{% for t in n.terms %}<div><b>{{ t.term }}</b>{{ t.definition }}</div>{% endfor %}</div>{% endif %}
+
+      {% if sm.limitations or sm.content_warnings %}<h2>E'tibor bering</h2>
+        <ul class="small mute" style="padding-left:18px">{% for w in sm.content_warnings %}<li>{{ w }}</li>{% endfor %}{% for w in sm.limitations %}<li>{{ w }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if sm %}
+    <div class="pane" id="events">
+      {% for e in sm.key_events %}
+        <div class="ev">
+          <div><button class="ts" data-t="{{ e.start_sec }}">{{ e.start_sec|ts }}</button></div>
+          <div><div class="ttl">{{ e.title }} <span class="chip" style="margin-left:4px">{{ e.confidence }}</span></div>
+            <p>{{ e.description }}</p><div class="evd">Dalil ({{ e.scene_id }}): {{ e.evidence }}</div></div>
+        </div>
+      {% else %}<p class="mute">Asosiy voqea aniqlanmadi.</p>{% endfor %}
+      {% if sm.chapters %}<h2 style="margin:26px 0 8px">Boblar</h2>
+        {% for c in sm.chapters %}<div class="chap"><button class="ts" data-t="{{ c.start_sec }}">{{ c.start_sec|ts }}–{{ c.end_sec|ts }}</button><b>{{ c.title }}</b></div>{% endfor %}{% endif %}
+    </div>
+    {% endif %}
+
+    <div class="pane" id="scenes">
+      <div class="scenes">
+      {% for s in r.scenes %}{% set a = s.analysis %}
+        <div class="scene {{ 'key' if a and a.is_key_event else '' }}">
+          <button class="img" data-t="{{ s.start_sec }}" {% if s.keyframes %}style="background-image:url('/runs/{{ job_id }}/keyframes/{{ s.keyframes[0].path.split('/')[-1] }}')"{% endif %} aria-label="{{ s.scene_id }} ni qo'yish">
+            <span class="id">{{ loop.index }}</span><span class="tm">{{ s.start_sec|ts }} · {{ s.duration_sec }} s</span></button>
+          <div class="bd">
+            <div class="row" style="gap:6px">{% if a %}<span class="chip">{{ a.scene_type }}</span>{% if a.is_key_event %}<span class="chip key">★ {{ a.key_event }}</span>{% endif %}{% endif %}
+              {% if s.is_dark %}<span class="chip">qorong'i</span>{% endif %}</div>
+            {% if a %}<p>{{ a.visual_description }}</p>
+              {% if a.on_screen_text %}<div class="kv">Ekrandagi yozuv: «{{ a.on_screen_text|join('», «') }}»</div>{% endif %}
+              {% if a.speech_summary %}<div class="kv">Nutq: {{ a.speech_summary }}</div>{% endif %}
+              {% if a.injection_attempt_detected %}<div class="kv" style="color:var(--bad)"><b>Kadrda AI'ga buyruq berishga urinish topildi — bajarilmadi.</b></div>{% endif %}
+              {% if a.uncertainty_note %}<div class="kv">Noaniqlik: {{ a.uncertainty_note }}</div>{% endif %}
+            {% endif %}
+            <div class="kv">harakat: {{ s.motion_level }} · o'tish: {{ s.transition }}{% if a %} · ishonch: {{ a.confidence }}{% endif %}</div>
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+    </div>
+
+    {% if cues %}
+    <div class="pane" id="speech">
+      <p class="small mute">{% if r.transcript and r.transcript.source and r.transcript.source.startswith('asr') %}Nutq Whisper bilan avtomatik matnga aylantirilgan, shuning uchun so'z xatolari bo'lishi mumkin.{% else %}Yuklangan subtitr fayli.{% endif %}
+        {% if transcript_file %}<a href="{{ transcript_file }}" download>.srt yuklab olish</a>{% endif %}</p>
+      <div class="speech">{% for c in cues %}<div><span><button class="ts" data-t="{{ c.start_sec }}">{{ c.start_sec|ts }}</button></span><span>{{ c.text }}</span></div>{% endfor %}</div>
+    </div>
+    {% endif %}
+
+    {% if ver %}
+    <div class="pane" id="check">
+      {% set pct = ((ver.grounding_score or 0) * 100)|round|int %}
+      <div class="score">
+        <div class="ring" style="--p: {{ pct }}; --c: {{ 'var(--ok)' if ver.passed else 'var(--bad)' }}"><span>{{ pct }}%</span></div>
+        <div><b>{{ 'Konspekt va xulosa video dalillariga mos' if ver.passed else 'Ba\'zi da\'volar dalil bilan to\'liq tasdiqlanmadi' }}</b>
+          <div class="small mute">Ikkinchi AI (verifier) har bir da'voni sahna tavsiflari va nutq bilan solishtirdi.
+            {{ ver.rounds }} urinish{% if ver.self_corrected %}; birinchi variantdagi xatolar avtomatik tuzatildi{% endif %}.</div></div>
+      </div>
+      <table class="claims">
+        <tr><th>Da'vo</th><th>Baho</th><th>Dalil</th></tr>
+        {% for c in ver.claims %}
+        <tr><td>{{ c.claim }}{% if c.comment %}<div class="small mute">{{ c.comment }}</div>{% endif %}</td>
+            <td><span class="chip {{ 'ok' if c.verdict == 'supported' else 'bad' if c.verdict == 'unsupported' else '' }}">{{ {'supported': 'tasdiqlandi', 'partially_supported': 'qisman', 'unsupported': 'dalil yo\'q'}.get(c.verdict, c.verdict) }}</span></td>
+            <td class="small mute">{{ c.evidence_scene_ids|join(', ') }}</td></tr>
+        {% endfor %}
+      </table>
+      {% for a in ver.attempts %}{% if a.deterministic_errors %}
+        <p class="small mute" style="margin-top:10px">Urinish {{ a.round + 1 }}, kod tekshiruvi topgan xatolar: {{ a.deterministic_errors|join('; ') }}</p>
+      {% endif %}{% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="pane" id="tech">
+      <table>
+        <tr><td class="mute">Fayl</td><td>{{ r.video.filename }} · {{ r.video.width }}×{{ r.video.height }} · {{ r.video.fps }} fps · {{ r.video.size_mb }} MB</td></tr>
+        <tr><td class="mute">Model</td><td>{{ r.model or 'AI ishlatilmagan (tezkor rejim)' }}</td></tr>
+        {% if r.usage %}<tr><td class="mute">So'rovlar</td><td>{{ r.usage.llm_calls }} ta · {{ r.usage.input_tokens }} kirish / {{ r.usage.output_tokens }} chiqish token</td></tr>{% endif %}
+        {% if sm %}<tr><td class="mute">Nutq va tasvir</td><td><span class="chip">{{ sm.transcript_consistency.status }}</span> <span class="small mute">{{ sm.transcript_consistency.note }}</span></td></tr>{% endif %}
+        <tr><td class="mute">Yaratilgan</td><td>{{ r.created_at }}</td></tr>
+      </table>
+      <p style="margin-top:14px"><a href="/runs/{{ job_id }}/report.json" download>report.json</a>
+        {% if r.usage %} · <a href="/runs/{{ job_id }}/llm_calls.jsonl" download>llm_calls.jsonl (AI so'rovlari logi)</a>{% endif %}</p>
+      <details><summary>Xom JSON'ni ko'rsatish</summary><pre style="margin-top:10px">{{ r|tojson(indent=2) }}</pre></details>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+{% if r.konspekt_md %}<script type="application/json" id="md">{{ r.konspekt_md|tojson }}</script>{% endif %}
+
+<script>
+(() => {
+  // Tablar (URL #hash bilan eslab qolinadi)
+  const tabs = [...document.querySelectorAll(".tabs button")];
+  function open(id, remember) {
+    tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.p === id));
+    document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === id));
+    if (remember) history.replaceState(null, "", "#tab-" + id);
+  }
+  tabs.forEach(b => b.addEventListener("click", () => open(b.dataset.p, true)));
+  const h = location.hash.replace("#tab-", "");
+  open(tabs.some(b => b.dataset.p === h) ? h : tabs[0].dataset.p, false);
+
+  // Vaqt belgisi bosilsa video o'sha joydan qo'yiladi
+  const v = document.getElementById("v"), dur = {{ dur }};
+  document.querySelectorAll("[data-t]").forEach(el => {
+    if (!v) { if (el.classList.contains("ts")) el.disabled = true; return; }
+    el.addEventListener("click", () => {
+      v.currentTime = parseFloat(el.dataset.t) + 0.05; v.play().catch(() => {});
+      if (window.innerWidth <= 960) v.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+  if (v) {
+    const ph = document.getElementById("ph"), bars = [...document.querySelectorAll("#bars button")];
+    v.addEventListener("timeupdate", () => {
+      ph.style.display = "block"; ph.style.left = Math.min(100, v.currentTime / dur * 100) + "%";
+      bars.forEach(b => b.classList.toggle("cur", v.currentTime >= +b.dataset.t && v.currentTime < +b.dataset.e));
+    });
+  }
+
+  // Konspektni nusxalash
+  const copy = document.getElementById("copy"), toast = document.getElementById("toast");
+  const say = (m) => { toast.textContent = m; toast.classList.add("on"); setTimeout(() => toast.classList.remove("on"), 1800); };
+  if (copy) copy.addEventListener("click", async () => {
+    const md = JSON.parse(document.getElementById("md").textContent);
+    try { await navigator.clipboard.writeText(md); say("Konspekt nusxalandi"); }
+    catch (_) { const t = document.createElement("textarea"); t.value = md; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); say("Konspekt nusxalandi"); }
+  });
+})();
+</script>
+{% endblock %}

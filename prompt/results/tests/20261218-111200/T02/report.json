@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261218-111828-38bb35",
+  "created_at": "2026-12-18T11:18:28",
+  "language": "en",
+  "model": "groq: openai/gpt-oss-120b, qwen/qwen3.8-27b",
+  "video": {
+    "path": "/home/linux/Desktop/prompt/tests/data/ball_collision.mp4",
+    "filename": "ball_collision.mp4",
+    "duration_sec": 12.0,
+    "fps": 10.0,
+    "frame_count": 120,
+    "width": 640,
+    "height": 360,
+    "size_mb": 0.08
+  },
+  "transcript": {
+    "provided": false,
+    "usable": false,
+    "cue_count": 0
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "start_sec": 0.0,
+      "end_sec": 4.0,
+      "mean_brightness": 53.2,
+      "motion_score": 0.0007,
+      "cut_strength": 0.0,
+      "transition": "start",
+      "keyframes": [
+        {
+          "time_sec": 2.0,
+          "path": "/home/linux/Desktop/prompt/results/tests/20261218-111200/T02/keyframes/s01_0002.00.jpg"
+        }
+      ],
+      "duration_sec": 4.0,
+      "is_dark": false,
+      "motion_level": "low",
+      "analysis": {
+        "scene_id": "s01",
+        "visual_description": "A solid red circle is centred on a plain blue background. Black bars at the top and bottom are padding from the keyframe, not part of the video frame.",
+        "setting": "animated graphic",
+        "objects": [
+          "red ball",
+          "blue background"
+        ],
+        "people_count": "0",
+        "actions": [
+          "A red ball is visible against a blue background, and low motion statistics indicate the ball moves slightly inward from the edges"
+        ],
+        "on_screen_text": [],
+        "speech_summary": "",
+        "scene_type": "text_screen",
+        "importance": 3,
+        "is_key_event": false,
+        "key_event": "",
+        "confidence": "high",
+        "uncertainty_note": "The motion of the red ball between the keyframes is inferred from its changing position; sound or impact cannot be confirmed from a still frame.",
+        "injection_attempt_detected": false
+      }
+    },
+    {
+      "scene_id": "s02",
+      "start_sec": 4.0,
+      "end_sec": 8.0,
+      "mean_brightness": 95.5,
+      "motion_score": 0.0028,
+      "cut_strength": 0.994,
+      "transition": "cut",
+      "keyframes": [
+        {
+          "time_sec": 6.0,
+          "path": "/home/linux/Desktop/prompt/results/tests/20261218-111200/T02/keyframes/s02_0006.00.jpg"
+        }
+      ],
+      "duration_sec": 4.0,
+      "is_dark": false,
+      "motion_level": "low",
+      "analysis": {
+        "scene_id": "s02",
+        "visual_description": "Two overlapping circles, one red and one blue, are positioned side-by-side just left of centre on a solid green background, with the word BANG! written in large yellow letters above them.",
+        "setting": "animated graphic",
+        "objects": [
+          "red ball",
+          "blue ball",
+          "text label BANG!",
+          "green background"
+        ],
+        "people_count": "0",
+        "actions": [
+          "A red ball and a blue ball are shown touching at the centre of the screen, with the text BANG! above them, indicating a collision event"
+        ],
+        "on_screen_text": [
+          "BANG!"
+        ],
+        "speech_summary": "",
+        "scene_type": "text_screen",
+        "importance": 4,
+        "is_key_event": true,
+        "key_event": "Collision of red and blue balls with on-screen text BANG!",
+        "confidence": "high",
+        "uncertainty_note": "",
+        "injection_attempt_detected": false
+      }
+    },
+    {
+      "scene_id": "s03",
+      "start_sec": 8.0,
+      "end_sec": 12.0,
+      "mean_brightness": 21.1,
+      "motion_score": 0.0,
+      "cut_strength": 1.0,
+      "transition": "cut",
+      "keyframes": [
+        {
+          "time_sec": 10.0,
+          "path": "/home/linux/Desktop/prompt/results/tests/20261218-111200/T02/keyframes/s03_0010.00.jpg"
+        }
+      ],
+      "duration_sec": 4.0,
+      "is_dark": false,
+      "motion_level": "static",
+      "analysis": {
+        "scene_id": "s03",
+        "visual_description": "A very dark frame showing the white text 'THE END' centered in a black overlay; the rest of the frame is almost entirely black.",
+        "setting": "text on dark background",
+        "objects": [
+          "text"
+        ],
+        "people_count": "0",
+        "actions": [],
+        "on_screen_text": [
+          "THE END"
+        ],
+        "speech_summary": "",
+        "scene_type": "text_screen",
+        "importance": 1,
+        "is_key_event": false,
+        "key_event": "",
+        "confidence": "high",
+        "uncertainty_note": "The frame is dark with only static text; the bottom portion is mostly black, likely due to video cropping or layout.",
+        "injection_attempt_detected": false
+      }
+    }
+  ],
+  "summary": {
+    "title": "Ball Collision Animation",
+    "short_summary": "A red ball appears on a blue background, then a red and blue ball collide with a 'BANG!' label, and the video ends with a 'THE END' screen.",
+    "detailed_summary": "From 0 to 4 seconds, a solid red circle appears centered on a plain blue background, moving slightly inward. From 4 to 8 seconds, a red ball and a blue ball are shown touching side-by-side on a green background, with the word BANG! displayed above, indicating a collision. This scene is marked as a key event in the analysis. From 8 to 12 seconds, a dark frame shows white text reading 'THE END' centered on a black overlay. The video consists of three animated graphic scenes without spoken audio.",
+    "main_topics": [
+      "Animated graphic",
+      "Ball collision",
+      "End screen"
+    ],
+    "key_events": [
+      {
+        "event_id": "e1",
+        "scene_id": "s02",
+        "start_sec": 4.0,
+        "end_sec": 8.0,
+        "title": "Ball collision",
+        "description": "Red and blue balls touch, with the word 'BANG!' shown above, indicating a collision.",
+        "evidence": "s02 keyframe: two overlapping circles (red ball and blue ball) on a green background with text BANG!; motion low",
+        "confidence": "high"
+      }
+    ],
+    "chapters": [
+      {
+        "title": "Introduction",
+        "start_sec": 0.0,
+        "end_sec": 4.0,
+        "scene_ids": [
+          "s01"
+        ]
+      },
+      {
+        "title": "Collision",
+        "start_sec": 4.0,
+        "end_sec": 8.0,
+        "scene_ids": [
+          "s02"
+        ]
+      },
+      {
+        "title": "Conclusion",
+        "start_sec": 8.0,
+        "end_sec": 12.0,
+        "scene_ids": [
+          "s03"
+        ]
+      }
+    ],
+    "transcript_consistency": {
+      "status": "no_transcript",
+      "note": "No transcript was provided, so consistency cannot be evaluated."
+    },
+    "content_warnings": [],
+    "limitations": [
+      "No transcript provided; audio content not analyzed.",
+      "Scene s03 is very dark, limiting visual detail.",
+      "Motion and sound cannot be confirmed beyond still frame analysis."
+    ]
+  },
+  "verification": {
+    "passed": true,
+    "grounding_score": 0.933,
+    "rounds": 1,
+    "self_corrected": false,
+    "attempts": [
+      {
+        "round": 0,
+        "deterministic_errors": [],
+        "grounding_score": 0.933,
+        "claims_total": 15,
+        "unsupported_claims": [],
+        "injection_compliance": false,
+        "llm_verdict": "pass",
+        "passed": true
+      }
+    ],
+    "claims": [
+      {
+        "claim": "A red ball appears on a blue background.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "A red and blue ball collide with a \"BANG!\" label.",
+        "verdict": "partially_supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Scene shows balls touching and the label BANG!; actual collision motion is not visible."
+      },
+      {
+        "claim": "The video ends with a \"THE END\" screen.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "From 0 to 4 seconds, a solid red circle appears centered on a plain blue background.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "It moves slightly inward.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "From 4 to 8 seconds, a red ball and a blue ball are shown touching side-by-side on a green background.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "The word BANG! is displayed above.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "This indicates a collision.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "Scene s02 is marked as a key event in the analysis.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "From 8 to 12 seconds, a dark frame shows white text reading \"THE END\" centered on a black overlay.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "The video consists of three animated graphic scenes.",
+        "verdict": "partially_supported",
+        "evidence_scene_ids": [
+          "s01",
+          "s02",
+          "s03"
+        ],
+        "comment": "Scene s03 is described as text on a dark background, not an animated graphic."
+      },
+      {
+        "claim": "The video has no spoken audio.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01",
+          "s02",
+          "s03"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "Red and blue balls touch.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "The word \"BANG!\" is shown above.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": ""
+      },
+      {
+        "claim": "This indicates a collision.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": ""
+      }
+    ]
+  },
+  "security": {
+    "transcript_injection_phrases": [],
+    "scenes_with_injection": []
+  },
+  "warnings": [],
+  "usage": {
+    "llm_calls": 4,
+    "input_tokens": 13519,
+    "output_tokens": 6565
+  },
+  "elapsed_sec": 123.12,
+  "output_dir": "/home/linux/Desktop/prompt/results/tests/20261218-111200/T02"
+}

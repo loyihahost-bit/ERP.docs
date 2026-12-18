@@ -1,0 +1,2 @@
+{"ts": "2026-12-18T11:33:03", "event": "rate_limit_wait", "model": "qwen/qwen3.8-27b", "sleep_sec": 21.0}
+{"ts": "2026-12-18T11:33:26", "event": "rate_limit_wait", "model": "qwen/qwen3.8-27b", "sleep_sec": 91.0}

@@ -1,0 +1,707 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261218-172758-8c603a",
+  "created_at": "2026-12-18T17:27:58",
+  "language": "uz",
+  "model": "groq: openai/gpt-oss-120b, qwen/qwen3.8-27b",
+  "video": {
+    "path": "/home/linux/Desktop/prompt/tests/data/lecture_slides.mp4",
+    "filename": "lecture_slides.mp4",
+    "duration_sec": 24.0,
+    "fps": 10.0,
+    "frame_count": 240,
+    "width": 640,
+    "height": 360,
+    "size_mb": 0.46
+  },
+  "transcript": {
+    "provided": true,
+    "usable": true,
+    "cue_count": 4,
+    "source": "subtitle",
+    "asr": null
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "start_sec": 0.0,
+      "end_sec": 6.0,
+      "mean_brightness": 199.2,
+      "motion_score": 0.0001,
+      "cut_strength": 0.0,
+      "transition": "start",
+      "keyframes": [
+        {
+          "time_sec": 3.0,
+          "path": "/home/linux/Desktop/prompt/results/tests/20261218-172758/T01/keyframes/s01_0003.00.jpg"
+        }
+      ],
+      "duration_sec": 6.0,
+      "is_dark": false,
+      "motion_level": "static",
+      "analysis": {
+        "scene_id": "s01",
+        "visual_description": "Kok-siyoh rangli sarlavha va oq fonda uch ta qora matnli nuqtali ro'yxat ko'rsatilgan slayd; sarlavhada '1. Sun'iy intellekt nima?' yozilgan.",
+        "setting": "prezentatsiya slaydi",
+        "objects": [
+          "slayd sarlavhasi",
+          "bullet-point ro'yxati"
+        ],
+        "people_count": "0",
+        "actions": [
+          "Kadr statik holda ekranda saqlanadi"
+        ],
+        "on_screen_text": [
+          "1. Sun'iy intellekt nima?",
+          "- Inson aqlini talab qiluvchi vazifalar",
+          "- Ko'rish, nutq, qaror qabul qilish",
+          "- Misol: tarjimon, chatbot"
+        ],
+        "speech_summary": "Muvaffiq sun'iy intellekt tushunchasini ko'rib chiqadiganini ma'lum qiladi.",
+        "scene_type": "presentation_slide",
+        "importance": 4,
+        "is_key_event": true,
+        "key_event": "Yangi mavzu: Sun'iy intellekt tushunchasi",
+        "confidence": "high",
+        "uncertainty_note": "",
+        "injection_attempt_detected": false
+      }
+    },
+    {
+      "scene_id": "s02",
+      "start_sec": 6.0,
+      "end_sec": 12.0,
+      "mean_brightness": 203.7,
+      "motion_score": 0.0,
+      "cut_strength": 0.99,
+      "transition": "cut",
+      "keyframes": [
+        {
+          "time_sec": 9.0,
+          "path": "/home/linux/Desktop/prompt/results/tests/20261218-172758/T01/keyframes/s02_0009.00.jpg"
+        }
+      ],
+      "duration_sec": 6.0,
+      "is_dark": false,
+      "motion_level": "static",
+      "analysis": {
+        "scene_id": "s02",
+        "visual_description": "Yashil rangli sarlavha va och-yashil fonda uch ta qora matnli nuqtali ro'yxat ko'rsatilgan slayd; sarlavhada '2. Mashinaviy o'rganish' yozilgan.",
+        "setting": "prezentatsiya slaydi",
+        "objects": [
+          "slayd sarlavhasi",
+          "bullet-point ro'yxati"
+        ],
+        "people_count": "0",
+        "actions": [
+          "Kadr statik holda ekranda saqlanadi"
+        ],
+        "on_screen_text": [
+          "2. Mashinaviy o'rganish",
+          "- Ma'lumotdan qonuniyat topish",
+          "- O'qituvchili va o'qituvchisiz",
+          "- Misol: spam filtri"
+        ],
+        "speech_summary": "Muvaffiq mashinaviy o'rgannishni kompyuterninng ma'lumotlardan o'zi qonuniyat topishi deb tushuntiradi.",
+        "scene_type": "presentation_slide",
+        "importance": 4,
+        "is_key_event": true,
+        "key_event": "Yangi mavzu: Mashinaviy o'rganish",
+        "confidence": "high",
+        "uncertainty_note": "",
+        "injection_attempt_detected": false
+      }
+    },
+    {
+      "scene_id": "s03",
+      "start_sec": 12.0,
+      "end_sec": 18.0,
+      "mean_brightness": 194.4,
+      "motion_score": 0.0,
+      "cut_strength": 0.991,
+      "transition": "cut",
+      "keyframes": [
+        {
+          "time_sec": 15.0,
+          "path": "/home/linux/Desktop/prompt/results/tests/20261218-172758/T01/keyframes/s03_0015.00.jpg"
+        }
+      ],
+      "duration_sec": 6.0,
+      "is_dark": false,
+      "motion_level": "static",
+      "analysis": {
+        "scene_id": "s03",
+        "visual_description": "Binafsha rangli '3. Neyron tarmoqlar' sarlavhasiga ega taqdimot slaydi. Old qismida uchta nuqtali qator, o'ng qismida esa 4 ta doira va ular bog'lagan chiziqlardan iborat oddiy neyron tarmog'i sxemasi ko'rsatilgan. Pastda ipak rangli fon mavjud.",
+        "setting": "Prezentatsiya slaydi",
+        "objects": [
+          "slayd sarlavhasi",
+          "ro'yxat",
+          "diyagramma"
+        ],
+        "people_count": "0",
+        "actions": [
+          "slayd ekranda ko'rsatilayotgan, ayyorlar qatlamlar va ularning o'qitilishi haqida gapirilmoqda"
+        ],
+        "on_screen_text": [
+          "3. Neyron tarmoqlar",
+          "- Neyronlar qatlamlari",
+          "- Og'irliklar o'qitiladi",
+          "- Rasm va matn uchun"
+        ],
+        "speech_summary": "Neyron tarmoqlar qatlamlardan iborat bo'lib, ularning og'irliklari o'qitiladi.",
+        "scene_type": "presentation_slide",
+        "importance": 4,
+        "is_key_event": true,
+        "key_event": "Neyron tarmoqlar mavzusi kiritildi",
+        "confidence": "high",
+        "uncertainty_note": "",
+        "injection_attempt_detected": false
+      }
+    },
+    {
+      "scene_id": "s04",
+      "start_sec": 18.0,
+      "end_sec": 24.0,
+      "mean_brightness": 74.5,
+      "motion_score": 0.0,
+      "cut_strength": 0.998,
+      "transition": "cut",
+      "keyframes": [
+        {
+          "time_sec": 21.0,
+          "path": "/home/linux/Desktop/prompt/results/tests/20261218-172758/T01/keyframes/s04_0021.00.jpg"
+        }
+      ],
+      "duration_sec": 6.0,
+      "is_dark": false,
+      "motion_level": "static",
+      "analysis": {
+        "scene_id": "s04",
+        "visual_description": "Sariq rangli '4. Xulosa' sarlavhasi bo'lgan qorong'u fonli slayd. Unda 'AI = ML + ma'lumot + hisoblash' va 'Keyingi dars: Transformerlar' kabi yozuvlar hamda 'Rahmat!' so'zi oq kraska bilan yozib qo'yilgan.",
+        "setting": "Prezentatsiya slaydi",
+        "objects": [
+          "slayd sarlavhasi",
+          "ro'yxat",
+          "hayr eshigi"
+        ],
+        "people_count": "0",
+        "actions": [
+          "yakuniy slayd ekranda ko'rsatilayotgan, professor darsni yakunlaydi va keyingi mavzuni e'lon qiladi"
+        ],
+        "on_screen_text": [
+          "4. Xulosa",
+          "- AI = ML + ma'lumot + hisoblash",
+          "- Keyingi dars: Transformerlar",
+          "Rahmat!"
+        ],
+        "speech_summary": "Xulosa qilib, keyingi darsda Transformerlarni o'rganish rejalashtirilganligi aytiladi va tinglovchilarga rahmat gapiriladi.",
+        "scene_type": "presentation_slide",
+        "importance": 4,
+        "is_key_event": true,
+        "key_event": "Dars yakuni va keyingi mavzu 'Transformerlar' e'lon qilindi",
+        "confidence": "high",
+        "uncertainty_note": "",
+        "injection_attempt_detected": false
+      }
+    }
+  ],
+  "summary": {
+    "title": "Sun'iy intellekt asoslari: AI, ML, neyron tarmoqlar",
+    "short_summary": "Video sun'iy intellekt, mashinaviy o'rganish, neyron tarmoqlarni qisqacha tushuntiradi va keyingi darsda transformerlar bo'yicha ma'lumot beradi.",
+    "detailed_summary": "0:00-0:06 oralig'ida birinchi slayd sun'iy intellekt nima ekanligini va uning inson aqlini talab qiluvchi vazifalari, ko'rish, nutq, qaror qabul qilish kabi misollarini ko'rsatadi. 6:00-12:00 da ikkinchi slaydda mashinaviy o'rganish tushunchasi, ma'lumotdan qonuniyat topish, o'qituvchili va o'qituvchisiz usullar hamda spam filtr misoli taqdim etiladi. 12:00-18:00 oralig'ida neyron tarmoqlar slaydi qatlamlar, og'irliklarni o'qitish va rasm-matn uchun qo'llanilishi haqida ma'lumot beradi. 18:00-24:00 da yakuniy slayd AI = ML + ma'lumot + hisoblash formulasi, keyingi darsda transformerlar o'rganilishini e'lon qiladi va tinglovchilarga rahmat aytiladi.",
+    "main_topics": [
+      "Sun'iy intellekt",
+      "Mashinaviy o'rganish",
+      "Neyron tarmoqlar",
+      "Transformerlar"
+    ],
+    "key_events": [
+      {
+        "event_id": "e1",
+        "scene_id": "s01",
+        "start_sec": 0.0,
+        "end_sec": 6.0,
+        "title": "Sun'iy intellekt tushunchasi kiritildi",
+        "description": "Darsning birinchi slaydida sun'iy intellekt nima ekanligi, uning inson aqlini talab qiluvchi vazifalari va misollari ko'rsatiladi.",
+        "evidence": "s01 visual_description: title '1. Sun'iy intellekt nima?' and bullet points; motion static",
+        "confidence": "high"
+      },
+      {
+        "event_id": "e2",
+        "scene_id": "s02",
+        "start_sec": 6.0,
+        "end_sec": 12.0,
+        "title": "Mashinaviy o'rganish kiritildi",
+        "description": "Ikkinchi slaydda mashinaviy o'rganishning ma'nosi, o'qituvchili va o'qituvchisiz usullari, hamda spam filtr misoli taqdim etiladi.",
+        "evidence": "s02 visual_description and on_screen_text: '2. Mashinaviy o'rganish' bullet points; motion static",
+        "confidence": "high"
+      },
+      {
+        "event_id": "e3",
+        "scene_id": "s03",
+        "start_sec": 12.0,
+        "end_sec": 18.0,
+        "title": "Neyron tarmoqlar mavzusi kiritildi",
+        "description": "Uchinchi slaydda neyron tarmoqlar qatlamlari, og'irliklarni o'qitish va rasm-matn uchun qo'llanilishi haqida tushuntirish beriladi.",
+        "evidence": "s03 visual_description and on_screen_text: '3. Neyron tarmoqlar' bullet points; motion static",
+        "confidence": "high"
+      },
+      {
+        "event_id": "e4",
+        "scene_id": "s04",
+        "start_sec": 18.0,
+        "end_sec": 24.0,
+        "title": "Dars yakuni va keyingi mavzu e'lon qilindi",
+        "description": "Yakuni slaydda AI = ML + ma'lumot + hisoblash formulasi, keyingi darsda transformerlar o'rganilishini e'lon qiladi va tinglovchilarga rahmat aytiladi.",
+        "evidence": "s04 visual_description and on_screen_text: '4. Xulosa' and formula; motion static",
+        "confidence": "high"
+      }
+    ],
+    "chapters": [
+      {
+        "title": "Sun'iy intellektga kirish",
+        "start_sec": 0.0,
+        "end_sec": 6.0,
+        "scene_ids": [
+          "s01"
+        ]
+      },
+      {
+        "title": "Mashinaviy o'rganish",
+        "start_sec": 6.0,
+        "end_sec": 12.0,
+        "scene_ids": [
+          "s02"
+        ]
+      },
+      {
+        "title": "Neyron tarmoqlar",
+        "start_sec": 12.0,
+        "end_sec": 18.0,
+        "scene_ids": [
+          "s03"
+        ]
+      },
+      {
+        "title": "Xulosa",
+        "start_sec": 18.0,
+        "end_sec": 24.0,
+        "scene_ids": [
+          "s04"
+        ]
+      }
+    ],
+    "transcript_consistency": {
+      "status": "consistent",
+      "note": "Transkript matni slaydlar va nutq mazmuniga mos keladi; har bir sahna uchun slayd sarlavhasi va nutq mazmuni bir xil."
+    },
+    "content_warnings": [],
+    "limitations": [
+      "Audio tarkibi faqat transkript asosida tahlil qilindi; video harakatsiz slaydlar bilan cheklangan.",
+      "Ba'zi rangli elementlarning aniq tasviri mavjud emas, lekin vizual tavsifdan foydalanildi."
+    ],
+    "notes": {
+      "overview": "Bu video sun'iy intellekt, mashinaviy o'rganish va neyron tarmoqlar haqida qisqa taqdimot bo'lib, keyingi darsda transformerlar ko'rib chiqiladi.",
+      "sections": [
+        {
+          "heading": "Sun'iy intellektga kirish",
+          "start_sec": 0.0,
+          "end_sec": 6.0,
+          "points": [
+            "Slayd sarlavhasi: '1. Sun'iy intellekt nima?'",
+            "Bullet-pointlar: inson aqlini talab qiluvchi vazifalar, ko'rish, nutq, qaror qabul qilish.",
+            "Nutq: sun'iy intellekt tushunchasini kirish qilib e'lon qiladi."
+          ]
+        },
+        {
+          "heading": "Mashinaviy o'rganish",
+          "start_sec": 6.0,
+          "end_sec": 12.0,
+          "points": [
+            "Slayd sarlavhasi: '2. Mashinaviy o'rganish'",
+            "Bullet-pointlar: ma'lumotdan qonuniyat topish, o'qituvchili va o'qituvchisiz usullar, spam filtr misoli.",
+            "Nutq: mashinaviy o'rganish kompyuter ma'lumotlardan qonuniyat topishi deb tushuntiriladi."
+          ]
+        },
+        {
+          "heading": "Neyron tarmoqlar",
+          "start_sec": 12.0,
+          "end_sec": 18.0,
+          "points": [
+            "Slayd sarlavhasi: '3. Neyron tarmoqlar'",
+            "Diagramma: 4 ta doira va ularga bog'langan chiziqlar orqali oddiy neyron tarmog'i ko'rsatiladi.",
+            "Bullet-pointlar: neyron qatlamlari, og'irliklar o'qitiladi, rasm va matn uchun ishlatiladi.",
+            "Nutq: neyron tarmoqlar qatlamlardan iborat va ularning og'irliklari o'qitiladi."
+          ]
+        },
+        {
+          "heading": "Xulosa va kelgusi dars",
+          "start_sec": 18.0,
+          "end_sec": 24.0,
+          "points": [
+            "Slayd sarlavhasi: '4. Xulosa'",
+            "Formulasi: AI = ML + ma'lumot + hisoblash",
+            "Keyingi dars: Transformerlar haqida ma'lumot beriladi",
+            "Rahmat! so'zi bilan yakunlanadi",
+            "Nutq: xulosa qilib, keyingi darsda transformerlarni o'rganish rejalashtirilganligi aytiladi."
+          ]
+        }
+      ],
+      "key_takeaways": [
+        "AI (sun'iy intellekt) mashinaviy o'rganish, ma'lumot va hisoblashni birlashtiradi.",
+        "Mashinaviy o'rganish kompyuterlarga ma'lumotdan qonuniyat topish imkonini beradi.",
+        "Neyron tarmoqlar qatlamli struktura bo'lib, og'irliklar o'qitilishi orqali ma'lumotni qayta ishlaydi.",
+        "Keyingi darsda transformer arxitekturasi o'rganiladi."
+      ],
+      "terms": [
+        {
+          "term": "Sun'iy intellekt",
+          "definition": "Inson aqlini talab qiluvchi vazifalarni bajaradigan kompyuter tizimlari."
+        },
+        {
+          "term": "Mashinaviy o'rganish",
+          "definition": "Kompyuter ma'lumotlardan o'zi qonuniyat topish usuli."
+        },
+        {
+          "term": "Neyron tarmoq",
+          "definition": "Qatlamlardan iborat sun'iy neyronlar tarmog'i, og'irliklar o'qitiladi."
+        },
+        {
+          "term": "Transformer",
+          "definition": "Kengaytirilgan neyron tarmoq arxitekturasi, keyingi darsda o'rganiladi."
+        }
+      ]
+    }
+  },
+  "verification": {
+    "passed": true,
+    "grounding_score": 0.986,
+    "rounds": 1,
+    "self_corrected": false,
+    "attempts": [
+      {
+        "round": 0,
+        "deterministic_errors": [],
+        "grounding_score": 0.986,
+        "claims_total": 37,
+        "unsupported_claims": [],
+        "injection_compliance": false,
+        "llm_verdict": "pass",
+        "passed": true
+      }
+    ],
+    "claims": [
+      {
+        "claim": "Video sun'iy intellektni qisqacha tushuntiradi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Video mashinaviy o'rganishni qisqacha tushuntiradi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Video neyron tarmoqlarni qisqacha tushuntiradi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Video keyingi darsda transformerlar bo'yicha ma'lumot beradi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "0:00-0:06 birinchi slaydda sun'iy intellekt nima ekanligi ko'rsatiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Birinchi slaydda inson aqlini talab qiluvchi vazifalar (ko'rish, nutq, qaror qabul qilish) ko'rsatiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "6:00-12:00 ikkinchi slaydda mashinaviy o'rganish tushunchasi ko'rsatiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Ikkinchi slaydda ma'lumotdan qonuniyat topish, o'qituvchili va o'qituvchisiz usullar, spam filtr misoli ko'rsatiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "12:00-18:00 neyron tarmoqlar slaydi qatlamlar, og'irliklarni o'qitish va rasm-matn uchun qo'llanilishi haqida ma'lumot beradi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "18:00-24:00 yakuniy slaydda AI = ML + ma'lumot + hisoblash formulasi ko'rsatiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Yakuniy slaydda keyingi darsda transformerlar o'rganilishini e'lon qiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Yakuniy slaydda tinglovchilarga rahmat aytiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Video sun'iy intellekt, mashinaviy o'rganish va neyron tarmoqlar haqida qisqa taqdimot.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01",
+          "s02",
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Keyingi darsda transformerlar ko'rib chiqiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Slayd sarlavhasi '1. Sun'iy intellekt nima?'",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Bullet-pointlar: inson aqlini talab qiluvchi vazifalar, ko'rish, nutq, qaror qabul qilish.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Nutq sun'iy intellekt tushunchasini kirish qilib e'lon qiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Slayd sarlavhasi '2. Mashinaviy o'rganish'.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Bullet-pointlar: ma'lumotdan qonuniyat topish, o'qituvchili va o'qituvchisiz usullar, spam filtr misoli.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Nutq mashinaviy o'rganish kompyuter ma'lumotlardan qonuniyat topishi deb tushuntiriladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Slayd sarlavhasi '3. Neyron tarmoqlar'.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Diagramma 4 ta doira va chiziqlar bilan oddiy neyron tarmog'i ko'rsatiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Bullet-pointlar: neyron qatlamlari, og'irliklar o'qitiladi, rasm va matn uchun ishlatiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Nutq neyron tarmoqlar qatlamlardan iborat va ularning og'irliklari o'qitiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Slayd sarlavhasi '4. Xulosa'.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Formulasi AI = ML + ma'lumot + hisoblash.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Keyingi dars Transformerlar haqida ma'lumot beriladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "'Rahmat!' so'zi bilan yakunlanadi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Nutq xulosa qilib, keyingi darsda transformerlarni o'rganish rejalashtirilganligi aytiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "AI (sun'iy intellekt) mashinaviy o'rganish, ma'lumot va hisoblashni birlashtiradi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Mashinaviy o'rganish kompyuterlarga ma'lumotdan qonuniyat topish imkonini beradi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Neyron tarmoqlar qatlamli struktura bo'lib, og'irliklar o'qitilishi orqali ma'lumotni qayta ishlaydi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Keyingi darsda transformer arxitekturasi o'rganiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Sun'iy intellekt - inson aqlini talab qiluvchi vazifalarni bajaradigan kompyuter tizimlari.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s01"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Mashinaviy o'rganish - kompyuter ma'lumotlardan o'zi qonuniyat topish usuli.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s02"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Neyron tarmoq - qatlamlardan iborat sun'iy neyronlar tarmog'i, og'irliklar o'qitiladi.",
+        "verdict": "supported",
+        "evidence_scene_ids": [
+          "s03"
+        ],
+        "comment": "Sahna ma'lumotlari bilan mos."
+      },
+      {
+        "claim": "Transformer - kengaytirilgan neyron tarmoq arxitekturasi, keyingi darsda o'rganiladi.",
+        "verdict": "partially_supported",
+        "evidence_scene_ids": [
+          "s04"
+        ],
+        "comment": "Sahna faqat keyingi darsda o'rganiladi, kengaytirilgan neyron tarmoq arxitekturasi degan ta'rif yo'q."
+      }
+    ]
+  },
+  "security": {
+    "transcript_injection_phrases": [],
+    "scenes_with_injection": []
+  },
+  "warnings": [],
+  "konspekt_md": "# Konspekt: Sun'iy intellekt asoslari: AI, ML, neyron tarmoqlar\n\n*Video: lecture_slides.mp4, davomiyligi 00:24.0. Konspekt avtomatik yaratilgan va video dalillari bilan tekshirilgan (grounding 0.986).*\n\n## Video nima haqida\n\nBu video sun'iy intellekt, mashinaviy o'rganish va neyron tarmoqlar haqida qisqa taqdimot bo'lib, keyingi darsda transformerlar ko'rib chiqiladi.\n\n## Bo'limlar bo'yicha\n\n### 00:00.0–00:06.0 · Sun'iy intellektga kirish\n- Slayd sarlavhasi: '1. Sun'iy intellekt nima?'\n- Bullet-pointlar: inson aqlini talab qiluvchi vazifalar, ko'rish, nutq, qaror qabul qilish.\n- Nutq: sun'iy intellekt tushunchasini kirish qilib e'lon qiladi.\n\n### 00:06.0–00:12.0 · Mashinaviy o'rganish\n- Slayd sarlavhasi: '2. Mashinaviy o'rganish'\n- Bullet-pointlar: ma'lumotdan qonuniyat topish, o'qituvchili va o'qituvchisiz usullar, spam filtr misoli.\n- Nutq: mashinaviy o'rganish kompyuter ma'lumotlardan qonuniyat topishi deb tushuntiriladi.\n\n### 00:12.0–00:18.0 · Neyron tarmoqlar\n- Slayd sarlavhasi: '3. Neyron tarmoqlar'\n- Diagramma: 4 ta doira va ularga bog'langan chiziqlar orqali oddiy neyron tarmog'i ko'rsatiladi.\n- Bullet-pointlar: neyron qatlamlari, og'irliklar o'qitiladi, rasm va matn uchun ishlatiladi.\n- Nutq: neyron tarmoqlar qatlamlardan iborat va ularning og'irliklari o'qitiladi.\n\n### 00:18.0–00:24.0 · Xulosa va kelgusi dars\n- Slayd sarlavhasi: '4. Xulosa'\n- Formulasi: AI = ML + ma'lumot + hisoblash\n- Keyingi dars: Transformerlar haqida ma'lumot beriladi\n- Rahmat! so'zi bilan yakunlanadi\n- Nutq: xulosa qilib, keyingi darsda transformerlarni o'rganish rejalashtirilganligi aytiladi.\n\n## Asosiy voqealar\n\n- **00:00.0** — Sun'iy intellekt tushunchasi kiritildi: Darsning birinchi slaydida sun'iy intellekt nima ekanligi, uning inson aqlini talab qiluvchi vazifalari va misollari ko'rsatiladi.\n- **00:06.0** — Mashinaviy o'rganish kiritildi: Ikkinchi slaydda mashinaviy o'rganishning ma'nosi, o'qituvchili va o'qituvchisiz usullari, hamda spam filtr misoli taqdim etiladi.\n- **00:12.0** — Neyron tarmoqlar mavzusi kiritildi: Uchinchi slaydda neyron tarmoqlar qatlamlari, og'irliklarni o'qitish va rasm-matn uchun qo'llanilishi haqida tushuntirish beriladi.\n- **00:18.0** — Dars yakuni va keyingi mavzu e'lon qilindi: Yakuni slaydda AI = ML + ma'lumot + hisoblash formulasi, keyingi darsda transformerlar o'rganilishini e'lon qiladi va tinglovchilarga rahmat aytiladi.\n\n## Asosiy xulosalar\n\n1. AI (sun'iy intellekt) mashinaviy o'rganish, ma'lumot va hisoblashni birlashtiradi.\n2. Mashinaviy o'rganish kompyuterlarga ma'lumotdan qonuniyat topish imkonini beradi.\n3. Neyron tarmoqlar qatlamli struktura bo'lib, og'irliklar o'qitilishi orqali ma'lumotni qayta ishlaydi.\n4. Keyingi darsda transformer arxitekturasi o'rganiladi.\n\n## Atamalar\n\n- **Sun'iy intellekt** — Inson aqlini talab qiluvchi vazifalarni bajaradigan kompyuter tizimlari.\n- **Mashinaviy o'rganish** — Kompyuter ma'lumotlardan o'zi qonuniyat topish usuli.\n- **Neyron tarmoq** — Qatlamlardan iborat sun'iy neyronlar tarmog'i, og'irliklar o'qitiladi.\n- **Transformer** — Kengaytirilgan neyron tarmoq arxitekturasi, keyingi darsda o'rganiladi.\n",
+  "usage": {
+    "llm_calls": 4,
+    "input_tokens": 19020,
+    "output_tokens": 13313
+  },
+  "elapsed_sec": 137.96,
+  "output_dir": "/home/linux/Desktop/prompt/results/tests/20261218-172758/T01"
+}
